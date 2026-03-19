@@ -826,6 +826,74 @@
     .main { margin-left: 200px; }
   }
 
+  /* ── MOBILE (< 640px) ── */
+  @media (max-width: 640px) {
+    .sidebar {
+      transform: translateX(-100%);
+      transition: transform 0.3s ease;
+      width: 260px;
+      z-index: 200;
+    }
+    .sidebar.open { transform: translateX(0); }
+    .main { margin-left: 0; }
+
+    .topbar { padding: 0 16px; }
+    .topbar-title { font-size: 13px; }
+    .streak-badge span, .xp-badge span { font-size: 11px; }
+
+    .content { padding: 16px; }
+
+    .hero-stats { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    .stat-card { padding: 14px; }
+    .stat-value { font-size: 22px; }
+    .stat-icon { font-size: 22px; margin-bottom: 8px; }
+
+    .weeks-grid { grid-template-columns: 1fr; }
+    .resources-grid { grid-template-columns: 1fr; }
+    .achievements-grid { grid-template-columns: repeat(3, 1fr); }
+    .vocab-grid { grid-template-columns: 1fr; }
+
+    .week-days { grid-template-columns: repeat(7, 1fr); gap: 4px; }
+    .day-dot { font-size: 10px; border-radius: 6px; }
+
+    .today-title { font-size: 17px; }
+    .task-item { flex-wrap: wrap; gap: 8px; }
+    .task-link { width: 100%; text-align: center; }
+
+    /* Overlay escuro ao abrir menu */
+    .sidebar-overlay {
+      display: none;
+      position: fixed; inset: 0;
+      background: rgba(0,0,0,0.6);
+      z-index: 150;
+    }
+    .sidebar-overlay.show { display: block; }
+
+    /* Botão hambúrguer */
+    .hamburger {
+      display: flex !important;
+    }
+  }
+
+  .hamburger {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    cursor: pointer;
+    padding: 6px;
+    border-radius: 8px;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid var(--border);
+    margin-right: 10px;
+  }
+  .hamburger span {
+    width: 20px; height: 2px;
+    background: var(--text);
+    border-radius: 99px;
+    transition: all 0.3s;
+    display: block;
+  }
+
   /* Animações de entrada */
   .fade-up {
     opacity: 0;
@@ -908,8 +976,14 @@
 
 <!-- MAIN -->
 <main class="main">
+  <!-- Overlay mobile -->
+  <div class="sidebar-overlay" id="sidebar-overlay" onclick="closeSidebar()"></div>
+
   <div class="topbar">
     <div class="topbar-left">
+      <div class="hamburger" id="hamburger" onclick="toggleSidebar()">
+        <span></span><span></span><span></span>
+      </div>
       <div class="topbar-title" id="page-title">🏠 Dashboard</div>
     </div>
     <div class="topbar-right">
@@ -1503,6 +1577,31 @@ function showSection(name) {
   if (name === 'ranking') renderWeekProgress();
   if (name === 'conquistas') renderAchievements('achievements-full', null);
 }
+
+// ═══════════════════════════════════════════════════
+// MOBILE MENU
+function toggleSidebar() {
+  const sidebar = document.querySelector('.sidebar');
+  const overlay = document.getElementById('sidebar-overlay');
+  sidebar.classList.toggle('open');
+  overlay.classList.toggle('show');
+}
+
+function closeSidebar() {
+  const sidebar = document.querySelector('.sidebar');
+  const overlay = document.getElementById('sidebar-overlay');
+  sidebar.classList.remove('open');
+  overlay.classList.remove('show');
+}
+
+// Fechar sidebar ao clicar em item do menu no mobile
+document.addEventListener('DOMContentLoaded', () => {
+  document.querySelectorAll('.nav-item').forEach(el => {
+    el.addEventListener('click', () => {
+      if (window.innerWidth <= 640) closeSidebar();
+    });
+  });
+});
 
 // ═══════════════════════════════════════════════════
 // INIT
