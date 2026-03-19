@@ -1,0 +1,1524 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>English Immersion Pro — Cleiton</title>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0e1a;
+    --bg2: #111827;
+    --bg3: #1a2235;
+    --card: #151d2e;
+    --border: #1e2d45;
+    --accent: #3b82f6;
+    --accent2: #06b6d4;
+    --gold: #f59e0b;
+    --green: #10b981;
+    --red: #ef4444;
+    --purple: #8b5cf6;
+    --text: #e2e8f0;
+    --text2: #94a3b8;
+    --text3: #64748b;
+    --radius: 16px;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Sora', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* Efeito de fundo animado */
+  body::before {
+    content: '';
+    position: fixed;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(ellipse at 20% 20%, rgba(59,130,246,0.08) 0%, transparent 50%),
+                radial-gradient(ellipse at 80% 80%, rgba(6,182,212,0.06) 0%, transparent 50%);
+    pointer-events: none;
+    z-index: 0;
+    animation: bgPulse 8s ease-in-out infinite alternate;
+  }
+
+  @keyframes bgPulse {
+    0% { opacity: 0.5; }
+    100% { opacity: 1; }
+  }
+
+  /* SIDEBAR */
+  .sidebar {
+    position: fixed;
+    left: 0; top: 0; bottom: 0;
+    width: 260px;
+    background: var(--bg2);
+    border-right: 1px solid var(--border);
+    z-index: 100;
+    display: flex;
+    flex-direction: column;
+    padding: 24px 0;
+    overflow-y: auto;
+  }
+
+  .sidebar-logo {
+    padding: 0 24px 24px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 16px;
+  }
+
+  .logo-badge {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .logo-icon {
+    width: 40px; height: 40px;
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px;
+  }
+
+  .logo-text {
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1.2;
+  }
+
+  .logo-sub {
+    font-size: 10px;
+    color: var(--text3);
+    font-weight: 400;
+    letter-spacing: 0.5px;
+  }
+
+  .sidebar-user {
+    padding: 12px 24px 20px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 8px;
+  }
+
+  .user-card {
+    display: flex; align-items: center; gap: 12px;
+  }
+
+  .user-avatar {
+    width: 42px; height: 42px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--accent), var(--purple));
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 700; font-size: 16px;
+    flex-shrink: 0;
+    border: 2px solid var(--accent);
+  }
+
+  .user-info { flex: 1; min-width: 0; }
+
+  .user-name {
+    font-size: 13px;
+    font-weight: 600;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .user-level {
+    font-size: 10px;
+    color: var(--gold);
+    font-weight: 500;
+    font-family: 'JetBrains Mono', monospace;
+  }
+
+  .sidebar-nav { flex: 1; padding: 0 12px; }
+
+  .nav-section {
+    font-size: 10px;
+    color: var(--text3);
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    padding: 12px 12px 6px;
+  }
+
+  .nav-item {
+    display: flex; align-items: center; gap: 10px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text2);
+    margin-bottom: 2px;
+    text-decoration: none;
+  }
+
+  .nav-item:hover, .nav-item.active {
+    background: rgba(59,130,246,0.12);
+    color: var(--text);
+  }
+
+  .nav-item.active { color: var(--accent); }
+
+  .nav-item .icon { font-size: 16px; width: 20px; text-align: center; }
+
+  .nav-badge {
+    margin-left: auto;
+    background: var(--accent);
+    color: white;
+    font-size: 10px;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: 20px;
+    font-family: 'JetBrains Mono', monospace;
+  }
+
+  .sidebar-progress {
+    padding: 16px 24px;
+    border-top: 1px solid var(--border);
+  }
+
+  .progress-label {
+    display: flex; justify-content: space-between;
+    font-size: 11px; color: var(--text2); margin-bottom: 8px;
+  }
+
+  .progress-bar {
+    height: 6px;
+    background: var(--border);
+    border-radius: 99px;
+    overflow: hidden;
+  }
+
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--accent), var(--accent2));
+    border-radius: 99px;
+    transition: width 1s ease;
+  }
+
+  /* MAIN CONTENT */
+  .main {
+    margin-left: 260px;
+    min-height: 100vh;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* TOPBAR */
+  .topbar {
+    height: 64px;
+    background: rgba(10,14,26,0.8);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border);
+    display: flex; align-items: center;
+    padding: 0 32px;
+    position: sticky; top: 0; z-index: 50;
+    justify-content: space-between;
+  }
+
+  .topbar-left { display: flex; align-items: center; gap: 16px; }
+
+  .topbar-title {
+    font-size: 16px;
+    font-weight: 600;
+  }
+
+  .topbar-right { display: flex; align-items: center; gap: 12px; }
+
+  .streak-badge {
+    display: flex; align-items: center; gap: 6px;
+    background: rgba(245,158,11,0.12);
+    border: 1px solid rgba(245,158,11,0.3);
+    padding: 6px 12px;
+    border-radius: 99px;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--gold);
+  }
+
+  .xp-badge {
+    display: flex; align-items: center; gap: 6px;
+    background: rgba(139,92,246,0.12);
+    border: 1px solid rgba(139,92,246,0.3);
+    padding: 6px 12px;
+    border-radius: 99px;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--purple);
+    font-family: 'JetBrains Mono', monospace;
+  }
+
+  /* CONTENT */
+  .content { padding: 32px; }
+
+  /* HERO STATS */
+  .hero-stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    margin-bottom: 32px;
+  }
+
+  .stat-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.2s, border-color 0.2s;
+  }
+
+  .stat-card:hover {
+    transform: translateY(-2px);
+    border-color: var(--accent);
+  }
+
+  .stat-card::before {
+    content: '';
+    position: absolute;
+    top: 0; right: 0;
+    width: 60px; height: 60px;
+    border-radius: 0 0 0 60px;
+    opacity: 0.15;
+  }
+
+  .stat-card.blue::before { background: var(--accent); }
+  .stat-card.cyan::before { background: var(--accent2); }
+  .stat-card.gold::before { background: var(--gold); }
+  .stat-card.green::before { background: var(--green); }
+
+  .stat-icon { font-size: 28px; margin-bottom: 12px; }
+
+  .stat-value {
+    font-size: 28px;
+    font-weight: 800;
+    font-family: 'JetBrains Mono', monospace;
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+
+  .stat-card.blue .stat-value { color: var(--accent); }
+  .stat-card.cyan .stat-value { color: var(--accent2); }
+  .stat-card.gold .stat-value { color: var(--gold); }
+  .stat-card.green .stat-value { color: var(--green); }
+
+  .stat-label { font-size: 12px; color: var(--text2); font-weight: 500; }
+
+  /* SEÇÃO TÍTULO */
+  .section-header {
+    display: flex; align-items: center; justify-content: space-between;
+    margin-bottom: 20px;
+  }
+
+  .section-title {
+    font-size: 18px;
+    font-weight: 700;
+  }
+
+  .section-badge {
+    font-size: 11px;
+    color: var(--text3);
+    font-family: 'JetBrains Mono', monospace;
+  }
+
+  /* SEMANAS */
+  .weeks-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+    margin-bottom: 32px;
+  }
+
+  .week-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+    transition: border-color 0.2s;
+  }
+
+  .week-card:hover { border-color: var(--accent); }
+
+  .week-header {
+    padding: 16px 20px;
+    display: flex; align-items: center; gap: 12px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .week-num {
+    width: 36px; height: 36px;
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 800;
+    font-size: 14px;
+    font-family: 'JetBrains Mono', monospace;
+    flex-shrink: 0;
+  }
+
+  .week-num.s1 { background: rgba(59,130,246,0.2); color: var(--accent); }
+  .week-num.s2 { background: rgba(245,158,11,0.2); color: var(--gold); }
+  .week-num.s3 { background: rgba(239,68,68,0.2); color: var(--red); }
+  .week-num.s4 { background: rgba(16,185,129,0.2); color: var(--green); }
+
+  .week-info { flex: 1; }
+  .week-title { font-size: 14px; font-weight: 600; margin-bottom: 2px; }
+  .week-sub { font-size: 11px; color: var(--text2); }
+
+  .week-progress-mini {
+    display: flex; align-items: center; gap: 6px;
+    font-size: 11px;
+    color: var(--text3);
+    font-family: 'JetBrains Mono', monospace;
+  }
+
+  .week-days { padding: 12px; display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; }
+
+  .day-dot {
+    aspect-ratio: 1;
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 11px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+    border: 1px solid transparent;
+    font-family: 'JetBrains Mono', monospace;
+    position: relative;
+  }
+
+  .day-dot.done {
+    background: rgba(16,185,129,0.2);
+    color: var(--green);
+    border-color: rgba(16,185,129,0.4);
+  }
+
+  .day-dot.done::after {
+    content: '✓';
+    position: absolute;
+    top: -6px; right: -4px;
+    font-size: 9px;
+    background: var(--green);
+    color: white;
+    border-radius: 99px;
+    width: 14px; height: 14px;
+    display: flex; align-items: center; justify-content: center;
+  }
+
+  .day-dot.today {
+    background: rgba(59,130,246,0.25);
+    color: var(--accent);
+    border-color: var(--accent);
+    animation: todayPulse 2s ease-in-out infinite;
+  }
+
+  @keyframes todayPulse {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(59,130,246,0.4); }
+    50% { box-shadow: 0 0 0 6px rgba(59,130,246,0); }
+  }
+
+  .day-dot.locked {
+    background: rgba(255,255,255,0.03);
+    color: var(--text3);
+    border-color: var(--border);
+  }
+
+  .day-dot:hover:not(.locked) {
+    transform: scale(1.1);
+    z-index: 10;
+  }
+
+  /* AULA DO DIA */
+  .today-lesson {
+    background: var(--card);
+    border: 1px solid var(--accent);
+    border-radius: var(--radius);
+    padding: 24px;
+    margin-bottom: 32px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .today-lesson::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--accent), var(--accent2));
+  }
+
+  .today-tag {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: rgba(59,130,246,0.15);
+    border: 1px solid rgba(59,130,246,0.3);
+    color: var(--accent);
+    font-size: 11px;
+    font-weight: 600;
+    padding: 4px 12px;
+    border-radius: 99px;
+    margin-bottom: 12px;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+  }
+
+  .today-title {
+    font-size: 22px;
+    font-weight: 800;
+    margin-bottom: 6px;
+    line-height: 1.2;
+  }
+
+  .today-desc { font-size: 13px; color: var(--text2); margin-bottom: 20px; line-height: 1.6; }
+
+  .today-tasks { display: flex; flex-direction: column; gap: 10px; margin-bottom: 24px; }
+
+  .task-item {
+    display: flex; align-items: center; gap: 12px;
+    background: rgba(255,255,255,0.03);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px 16px;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .task-item:hover { border-color: var(--accent); background: rgba(59,130,246,0.05); }
+
+  .task-check {
+    width: 22px; height: 22px;
+    border: 2px solid var(--border);
+    border-radius: 6px;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    transition: all 0.2s;
+  }
+
+  .task-check.done {
+    background: var(--green);
+    border-color: var(--green);
+    color: white;
+    font-size: 12px;
+  }
+
+  .task-text { flex: 1; font-size: 13px; }
+  .task-text strong { display: block; font-weight: 600; margin-bottom: 1px; }
+  .task-text span { font-size: 11px; color: var(--text2); }
+
+  .task-link {
+    font-size: 11px;
+    color: var(--accent);
+    text-decoration: none;
+    padding: 4px 10px;
+    border: 1px solid rgba(59,130,246,0.3);
+    border-radius: 6px;
+    transition: all 0.2s;
+    white-space: nowrap;
+  }
+
+  .task-link:hover { background: rgba(59,130,246,0.15); }
+
+  .btn-complete {
+    display: flex; align-items: center; justify-content: center; gap: 8px;
+    width: 100%;
+    padding: 14px;
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    color: white;
+    border: none;
+    border-radius: 12px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-family: 'Sora', sans-serif;
+  }
+
+  .btn-complete:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(59,130,246,0.4);
+  }
+
+  .btn-complete.completed {
+    background: linear-gradient(135deg, var(--green), #059669);
+    box-shadow: 0 8px 24px rgba(16,185,129,0.4);
+  }
+
+  /* RECURSOS */
+  .resources-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-bottom: 32px;
+  }
+
+  .resource-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px;
+    text-decoration: none;
+    display: block;
+    transition: all 0.2s;
+    cursor: pointer;
+  }
+
+  .resource-card:hover {
+    border-color: var(--accent);
+    transform: translateY(-2px);
+    background: rgba(59,130,246,0.05);
+  }
+
+  .resource-icon {
+    font-size: 24px;
+    margin-bottom: 10px;
+    display: block;
+  }
+
+  .resource-type {
+    font-size: 10px;
+    color: var(--text3);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 4px;
+    font-family: 'JetBrains Mono', monospace;
+  }
+
+  .resource-name {
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 3px;
+    color: var(--text);
+  }
+
+  .resource-desc { font-size: 11px; color: var(--text2); line-height: 1.4; }
+
+  .resource-tag {
+    display: inline-block;
+    margin-top: 8px;
+    font-size: 10px;
+    padding: 2px 8px;
+    border-radius: 99px;
+    font-weight: 600;
+  }
+
+  .resource-tag.english { background: rgba(59,130,246,0.15); color: var(--accent); }
+  .resource-tag.tech { background: rgba(245,158,11,0.15); color: var(--gold); }
+  .resource-tag.business { background: rgba(16,185,129,0.15); color: var(--green); }
+
+  /* RANKING */
+  .ranking-section {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px;
+    margin-bottom: 32px;
+  }
+
+  .ranking-title {
+    font-size: 14px;
+    font-weight: 700;
+    margin-bottom: 16px;
+    display: flex; align-items: center; gap: 8px;
+  }
+
+  .ranking-item {
+    display: flex; align-items: center; gap: 12px;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .ranking-item:last-child { border-bottom: none; }
+
+  .rank-pos {
+    width: 28px; height: 28px;
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 12px;
+    font-weight: 800;
+    font-family: 'JetBrains Mono', monospace;
+    flex-shrink: 0;
+  }
+
+  .rank-pos.p1 { background: rgba(245,158,11,0.2); color: var(--gold); }
+  .rank-pos.p2 { background: rgba(148,163,184,0.2); color: #94a3b8; }
+  .rank-pos.p3 { background: rgba(180,83,9,0.2); color: #b45309; }
+  .rank-pos.me { background: rgba(59,130,246,0.2); color: var(--accent); }
+
+  .rank-avatar {
+    width: 32px; height: 32px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--accent), var(--purple));
+    display: flex; align-items: center; justify-content: center;
+    font-size: 13px; font-weight: 700;
+    flex-shrink: 0;
+  }
+
+  .rank-name { flex: 1; font-size: 13px; font-weight: 600; }
+  .rank-days { font-size: 11px; color: var(--text2); }
+  .rank-xp { font-size: 13px; font-weight: 700; color: var(--purple); font-family: 'JetBrains Mono', monospace; }
+
+  /* CONQUISTAS */
+  .achievements-grid {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 12px;
+    margin-bottom: 32px;
+  }
+
+  .achievement {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 14px 10px;
+    text-align: center;
+    transition: all 0.2s;
+    cursor: pointer;
+  }
+
+  .achievement.earned {
+    border-color: var(--gold);
+    background: rgba(245,158,11,0.05);
+  }
+
+  .achievement:hover { transform: translateY(-2px); }
+
+  .ach-icon { font-size: 24px; margin-bottom: 6px; display: block; }
+  .ach-name { font-size: 10px; font-weight: 600; color: var(--text2); line-height: 1.3; }
+  .achievement.earned .ach-name { color: var(--gold); }
+
+  .ach-locked { filter: grayscale(1) opacity(0.3); }
+
+  /* GLOSSÁRIO TÉCNICO */
+  .vocab-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin-bottom: 32px;
+  }
+
+  .vocab-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px 14px;
+    transition: all 0.2s;
+  }
+
+  .vocab-card:hover { border-color: var(--accent2); }
+
+  .vocab-en {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--accent2);
+    font-family: 'JetBrains Mono', monospace;
+    margin-bottom: 3px;
+  }
+
+  .vocab-pt { font-size: 12px; color: var(--text2); }
+  .vocab-ex { font-size: 11px; color: var(--text3); margin-top: 4px; font-style: italic; }
+
+  /* MODAL */
+  .modal-overlay {
+    display: none;
+    position: fixed; inset: 0;
+    background: rgba(0,0,0,0.8);
+    backdrop-filter: blur(8px);
+    z-index: 1000;
+    align-items: center; justify-content: center;
+  }
+
+  .modal-overlay.show { display: flex; }
+
+  .modal {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 32px;
+    max-width: 480px;
+    width: 90%;
+    text-align: center;
+    animation: modalIn 0.3s ease;
+  }
+
+  @keyframes modalIn {
+    from { transform: scale(0.8) translateY(20px); opacity: 0; }
+    to { transform: scale(1) translateY(0); opacity: 1; }
+  }
+
+  .modal-emoji { font-size: 64px; margin-bottom: 16px; display: block; }
+  .modal-title { font-size: 24px; font-weight: 800; margin-bottom: 8px; }
+  .modal-desc { font-size: 14px; color: var(--text2); margin-bottom: 24px; line-height: 1.6; }
+  .modal-xp {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(139,92,246,0.15);
+    border: 1px solid rgba(139,92,246,0.3);
+    color: var(--purple);
+    font-size: 18px;
+    font-weight: 800;
+    padding: 10px 24px;
+    border-radius: 99px;
+    margin-bottom: 24px;
+    font-family: 'JetBrains Mono', monospace;
+  }
+
+  .modal-btn {
+    width: 100%;
+    padding: 14px;
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    color: white;
+    border: none;
+    border-radius: 12px;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: 'Sora', sans-serif;
+    transition: all 0.2s;
+  }
+
+  .modal-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(59,130,246,0.4); }
+
+  /* TOAST */
+  .toast {
+    position: fixed;
+    bottom: 24px; right: 24px;
+    background: var(--bg2);
+    border: 1px solid var(--green);
+    border-radius: 12px;
+    padding: 14px 20px;
+    display: flex; align-items: center; gap: 12px;
+    font-size: 13px;
+    font-weight: 600;
+    z-index: 2000;
+    transform: translateX(120%);
+    transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+    max-width: 300px;
+  }
+
+  .toast.show { transform: translateX(0); }
+  .toast-icon { font-size: 20px; }
+
+  /* Scrollbar */
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: var(--bg); }
+  ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 99px; }
+
+  /* Responsivo */
+  @media (max-width: 1200px) {
+    .hero-stats { grid-template-columns: repeat(2, 1fr); }
+    .weeks-grid { grid-template-columns: 1fr; }
+    .resources-grid { grid-template-columns: repeat(2, 1fr); }
+    .achievements-grid { grid-template-columns: repeat(4, 1fr); }
+    .vocab-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+
+  @media (max-width: 900px) {
+    .sidebar { width: 200px; }
+    .main { margin-left: 200px; }
+  }
+
+  /* Animações de entrada */
+  .fade-up {
+    opacity: 0;
+    transform: translateY(20px);
+    animation: fadeUp 0.5s ease forwards;
+  }
+
+  @keyframes fadeUp {
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .fade-up:nth-child(1) { animation-delay: 0.1s; }
+  .fade-up:nth-child(2) { animation-delay: 0.15s; }
+  .fade-up:nth-child(3) { animation-delay: 0.2s; }
+  .fade-up:nth-child(4) { animation-delay: 0.25s; }
+</style>
+</head>
+<body>
+
+<!-- SIDEBAR -->
+<aside class="sidebar">
+  <div class="sidebar-logo">
+    <div class="logo-badge">
+      <div class="logo-icon">🎯</div>
+      <div>
+        <div class="logo-text">English Pro</div>
+        <div class="logo-sub">IMERSÃO 30 DIAS</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sidebar-user">
+    <div class="user-card">
+      <div class="user-avatar">C</div>
+      <div class="user-info">
+        <div class="user-name">Cleiton</div>
+        <div class="user-level">⚡ NÍVEL INTERMEDIÁRIO</div>
+      </div>
+    </div>
+  </div>
+
+  <nav class="sidebar-nav">
+    <div class="nav-section">Principal</div>
+    <a class="nav-item active" onclick="showSection('dashboard')">
+      <span class="icon">🏠</span> Dashboard
+    </a>
+    <a class="nav-item" onclick="showSection('aula')">
+      <span class="icon">📖</span> Aula do Dia
+      <span class="nav-badge" id="day-badge">D1</span>
+    </a>
+    <a class="nav-item" onclick="showSection('cronograma')">
+      <span class="icon">📅</span> Cronograma
+    </a>
+    <a class="nav-item" onclick="showSection('recursos')">
+      <span class="icon">🔗</span> Recursos
+    </a>
+
+    <div class="nav-section">Aprendizado</div>
+    <a class="nav-item" onclick="showSection('vocabulario')">
+      <span class="icon">📚</span> Vocabulário Técnico
+    </a>
+    <a class="nav-item" onclick="showSection('ranking')">
+      <span class="icon">🏆</span> Meu Progresso
+    </a>
+    <a class="nav-item" onclick="showSection('conquistas')">
+      <span class="icon">🎖️</span> Conquistas
+    </a>
+  </nav>
+
+  <div class="sidebar-progress">
+    <div class="progress-label">
+      <span>Progresso Geral</span>
+      <span id="progress-pct">3%</span>
+    </div>
+    <div class="progress-bar">
+      <div class="progress-fill" id="main-progress" style="width: 3%"></div>
+    </div>
+  </div>
+</aside>
+
+<!-- MAIN -->
+<main class="main">
+  <div class="topbar">
+    <div class="topbar-left">
+      <div class="topbar-title" id="page-title">🏠 Dashboard</div>
+    </div>
+    <div class="topbar-right">
+      <div class="streak-badge">🔥 <span id="streak-count">0</span> dias seguidos</div>
+      <div class="xp-badge">⚡ <span id="xp-total">0</span> XP</div>
+    </div>
+  </div>
+
+  <div class="content">
+
+    <!-- DASHBOARD -->
+    <div id="section-dashboard">
+
+      <!-- Stats -->
+      <div class="hero-stats">
+        <div class="stat-card blue fade-up">
+          <div class="stat-icon">📅</div>
+          <div class="stat-value" id="stat-day">1</div>
+          <div class="stat-label">Dia atual</div>
+        </div>
+        <div class="stat-card gold fade-up">
+          <div class="stat-icon">🔥</div>
+          <div class="stat-value" id="stat-streak">0</div>
+          <div class="stat-label">Dias seguidos</div>
+        </div>
+        <div class="stat-card cyan fade-up">
+          <div class="stat-icon">✅</div>
+          <div class="stat-value" id="stat-done">0</div>
+          <div class="stat-label">Aulas concluídas</div>
+        </div>
+        <div class="stat-card green fade-up">
+          <div class="stat-icon">⚡</div>
+          <div class="stat-value" id="stat-xp">0</div>
+          <div class="stat-label">XP acumulado</div>
+        </div>
+      </div>
+
+      <!-- Semanas -->
+      <div class="section-header">
+        <div class="section-title">📅 Visão Geral — 30 Dias</div>
+        <div class="section-badge">Clique em qualquer dia para acessar</div>
+      </div>
+
+      <div class="weeks-grid" id="weeks-container"></div>
+
+      <!-- Conquistas rápidas -->
+      <div class="section-header">
+        <div class="section-title">🎖️ Conquistas</div>
+        <div class="section-badge" onclick="showSection('conquistas')" style="cursor:pointer;color:var(--accent)">Ver todas →</div>
+      </div>
+      <div class="achievements-grid" id="achievements-mini"></div>
+    </div>
+
+    <!-- AULA DO DIA -->
+    <div id="section-aula" style="display:none">
+      <div id="lesson-container"></div>
+    </div>
+
+    <!-- CRONOGRAMA -->
+    <div id="section-cronograma" style="display:none">
+      <div id="full-schedule"></div>
+    </div>
+
+    <!-- RECURSOS -->
+    <div id="section-recursos" style="display:none">
+      <div class="section-header">
+        <div class="section-title">🔗 Recursos de Estudo</div>
+        <div class="section-badge">Acesse diretamente os canais</div>
+      </div>
+      <div class="resources-grid" id="resources-grid"></div>
+    </div>
+
+    <!-- VOCABULÁRIO -->
+    <div id="section-vocabulario" style="display:none">
+      <div class="section-header">
+        <div class="section-title">📚 Vocabulário Técnico em Inglês</div>
+        <div class="section-badge">Termos de Metalurgia, Fundição e Refratários</div>
+      </div>
+      <div class="vocab-grid" id="vocab-grid"></div>
+    </div>
+
+    <!-- PROGRESSO/RANKING -->
+    <div id="section-ranking" style="display:none">
+      <div class="section-header">
+        <div class="section-title">🏆 Meu Progresso Detalhado</div>
+      </div>
+      <div class="ranking-section">
+        <div class="ranking-title">📈 Evolução por Semana</div>
+        <div id="week-progress-detail"></div>
+      </div>
+    </div>
+
+    <!-- CONQUISTAS -->
+    <div id="section-conquistas" style="display:none">
+      <div class="section-header">
+        <div class="section-title">🎖️ Todas as Conquistas</div>
+        <div class="section-badge">Desbloqueie completando os dias</div>
+      </div>
+      <div class="achievements-grid" id="achievements-full"></div>
+    </div>
+
+  </div>
+</main>
+
+<!-- MODAL CONCLUSÃO -->
+<div class="modal-overlay" id="modal">
+  <div class="modal">
+    <span class="modal-emoji" id="modal-emoji">🎉</span>
+    <div class="modal-title" id="modal-title">Dia Concluído!</div>
+    <div class="modal-desc" id="modal-desc">Parabéns! Você completou mais um dia de imersão.</div>
+    <div class="modal-xp" id="modal-xp">+100 XP</div>
+    <button class="modal-btn" onclick="closeModal()">Continuar →</button>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast">
+  <span class="toast-icon">✅</span>
+  <span id="toast-msg">Tarefa marcada!</span>
+</div>
+
+<script>
+// ═══════════════════════════════════════════════════
+// DADOS DO PROGRAMA
+// ═══════════════════════════════════════════════════
+
+const DAYS_DATA = [
+  // SEMANA 1
+  { day: 1, week: 1, title: "Calibrando o ouvido", morning: "BBC: '6 Minute English' — anotar 5 palavras novas", commute: "@_slayspeech — 2 Reels sem legenda", night: "Escrever 3 frases com as palavras novas", links: { morning: "https://www.youtube.com/@bbclearningenglish", commute: "https://www.instagram.com/_slayspeech" } },
+  { day: 2, week: 1, title: "Business English", morning: "Business English Pod: 'Making Presentations'", commute: "VOA Learning English: notícia do dia", night: "Repetir em voz alta a notícia que ouviu", links: { morning: "https://www.youtube.com/@BusinessEnglishPod", commute: "https://www.youtube.com/@VOALearningEnglish" } },
+  { day: 3, week: 1, title: "Metalurgia em inglês", morning: "The Efficient Engineer: 'What is Metallurgy?'", commute: "BBC: pronúncia de termos técnicos", night: "Listar 10 termos técnicos em inglês do seu setor", links: { morning: "https://www.youtube.com/@TheEfficientEngineer", commute: "https://www.youtube.com/@bbclearningenglish" } },
+  { day: 4, week: 1, title: "Small Talk profissional", morning: "Derek Callan: 'Small Talk at Work'", commute: "@_slayspeech: história sem legenda", night: "Treinar small talk em voz alta no espelho", links: { morning: "https://www.youtube.com/@DerekCallan", commute: "https://www.instagram.com/_slayspeech" } },
+  { day: 5, week: 1, title: "Processo siderúrgico", morning: "U.S. Steel: 'Steel From Start to Finish'", commute: "Learn English Lab: 15 min C1 listening", night: "Anotar termos de siderurgia que apareceram", links: { morning: "https://www.youtube.com/@USSteelCorp", commute: "https://www.youtube.com/@LearnEnglishLab" } },
+  { day: 6, week: 1, title: "TED Talk: Liderança", morning: "TED: 'The Power of Vulnerability' — Brené Brown", commute: "Business English Pod: vocabulary review", night: "Resumir o TED Talk em 5 frases em inglês", links: { morning: "https://www.ted.com/talks/brene_brown_the_power_of_vulnerability", commute: "https://www.youtube.com/@BusinessEnglishPod" } },
+  { day: 7, week: 1, title: "Revisão Semana 1", morning: "Reler anotações da semana + repetir em voz alta", commute: "Qualquer Reel do @_slayspeech", night: "🎙️ Gravar 1 minuto falando sobre seu trabalho em inglês", links: { morning: "https://www.instagram.com/_slayspeech", commute: "https://www.instagram.com/_slayspeech" } },
+
+  // SEMANA 2
+  { day: 8, week: 2, title: "Vesuvius/Foseco em inglês", morning: "Vesuvius YouTube: vídeo sobre alumina coating", commute: "BBC: '6 Minute English — Technology'", night: "Traduzir mentalmente 1 parágrafo técnico da Foseco", links: { morning: "https://www.youtube.com/results?search_query=vesuvius+foseco+alumina", commute: "https://www.youtube.com/@bbclearningenglish" } },
+  { day: 9, week: 2, title: "Steel Metalcasting 101", morning: "AFS: webinar 'Steel Metalcasting 101' Módulo 1", commute: "@_slayspeech: listening sem legenda", night: "Listar 10 termos de foundry em inglês", links: { morning: "https://www.afsinc.org/courses", commute: "https://www.instagram.com/_slayspeech" } },
+  { day: 10, week: 2, title: "Conference Calls", morning: "Derek Callan: 'Conference Call Vocabulary'", commute: "VOA: notícia sobre indústria/manufatura", night: "Simular um conference call em voz alta", links: { morning: "https://www.youtube.com/@DerekCallan", commute: "https://www.youtube.com/@VOALearningEnglish" } },
+  { day: 11, week: 2, title: "Refratários em inglês", morning: "The Efficient Engineer: 'How Refractories Work'", commute: "Business English Pod: meetings vocabulary", night: "Anotar 5 frases de reunião em inglês", links: { morning: "https://www.youtube.com/@TheEfficientEngineer", commute: "https://www.youtube.com/@BusinessEnglishPod" } },
+  { day: 12, week: 2, title: "Pronúncia técnica", morning: "MPI: Refractories for Steelmaking — Módulo 1", commute: "Rachel's English: pronúncia de 'refractory', 'alumina', 'foundry'", night: "Praticar pronúncia dos termos técnicos 10x cada", links: { morning: "https://www.mpiuk.com/training-online-03-refractories-for-steelmaking-and-casting.htm", commute: "https://www.youtube.com/@RachelsEnglish" } },
+  { day: 13, week: 2, title: "TED: Simon Sinek", morning: "TED: 'How Great Leaders Inspire Action' — Simon Sinek", commute: "@_slayspeech: 3 histórias sem legenda", night: "Resumir o conceito do 'Why' em inglês", links: { morning: "https://www.ted.com/talks/simon_sinek_how_great_leaders_inspire_action", commute: "https://www.instagram.com/_slayspeech" } },
+  { day: 14, week: 2, title: "Revisão + Áudio", morning: "Reouvir melhores trechos da semana", commute: "Qualquer canal", night: "🎙️ Gravar 2 min apresentando experiência em fundição em inglês", links: { morning: "https://www.youtube.com/@bbclearningenglish", commute: "https://www.youtube.com/@bbclearningenglish" } },
+
+  // SEMANA 3
+  { day: 15, week: 3, title: "Negociação em inglês", morning: "Business English Pod: 'Negotiating in English'", commute: "VOA: notícia mercado de aço/minerais", night: "Escrever 5 frases de negociação em inglês", links: { morning: "https://www.youtube.com/@BusinessEnglishPod", commute: "https://www.youtube.com/@VOALearningEnglish" } },
+  { day: 16, week: 3, title: "Apresentações profissionais", morning: "Derek Callan: 'Business Presentations in English'", commute: "BBC: idioms de negócios", night: "Praticar abertura de apresentação em inglês", links: { morning: "https://www.youtube.com/@DerekCallan", commute: "https://www.youtube.com/@bbclearningenglish" } },
+  { day: 17, week: 3, title: "Metalcasting Módulo 2", morning: "AFS: 'Steel Metalcasting 101' Módulo 2", commute: "@_slayspeech: listening avançado", night: "Montar glossário: 20 termos de fundição em inglês", links: { morning: "https://www.afsinc.org/courses", commute: "https://www.instagram.com/_slayspeech" } },
+  { day: 18, week: 3, title: "BOF e EAF em inglês", morning: "MPI: Refractories Módulo 2 — BOF e EAF", commute: "Rachel's English: ritmo e stress nas frases", night: "Praticar frases com stress correto em inglês", links: { morning: "https://www.mpiuk.com/training-online-03-refractories-for-steelmaking-and-casting.htm", commute: "https://www.youtube.com/@RachelsEnglish" } },
+  { day: 19, week: 3, title: "Gestão regional", morning: "TED Talk: liderança ou inovação industrial", commute: "Business English Pod: managing teams", night: "Escrever como gerenciaria equipe regional em inglês", links: { morning: "https://www.ted.com/talks", commute: "https://www.youtube.com/@BusinessEnglishPod" } },
+  { day: 20, week: 3, title: "Diálogos avançados", morning: "High Level Listening: Business English diálogos", commute: "@_slayspeech: sem legenda + repetição", night: "Repetir o diálogo em voz alta palavra por palavra", links: { morning: "https://www.youtube.com/results?search_query=high+level+listening+business+english", commute: "https://www.instagram.com/_slayspeech" } },
+  { day: 21, week: 3, title: "Revisão + Gravação", morning: "Reouvir e regravar apresentação Foseco em inglês", commute: "Qualquer canal", night: "🎙️ Comparar evolução com áudio do Dia 7", links: { morning: "https://www.youtube.com/@bbclearningenglish", commute: "https://www.youtube.com/@bbclearningenglish" } },
+
+  // SEMANA 4
+  { day: 22, week: 4, title: "Apresentação Foseco", morning: "Reouvir apresentação alumina coating em inglês", commute: "VOA: notícia técnica", night: "Apresentar 2 slides em inglês em voz alta", links: { morning: "https://www.youtube.com/results?search_query=vesuvius+foseco+alumina+coating", commute: "https://www.youtube.com/@VOALearningEnglish" } },
+  { day: 23, week: 4, title: "Entrevistas em inglês", morning: "Business English Pod: 'Job Interviews in English'", commute: "BBC: vocabulary para entrevistas", night: "Responder 3 perguntas de entrevista em voz alta em inglês", links: { morning: "https://www.youtube.com/@BusinessEnglishPod", commute: "https://www.youtube.com/@bbclearningenglish" } },
+  { day: 24, week: 4, title: "Ladle e Tundish", morning: "MPI: Refractories Módulo 3 — ladle, tundish", commute: "@_slayspeech: listening", night: "Explicar diferença entre zircônia e alumina em inglês", links: { morning: "https://www.mpiuk.com/training-online-03-refractories-for-steelmaking-and-casting.htm", commute: "https://www.instagram.com/_slayspeech" } },
+  { day: 25, week: 4, title: "Interrupção polida", morning: "Derek Callan: 'How to Interrupt Politely in English'", commute: "Rachel's: pronúncia de palavras difíceis", night: "Praticar interrupção polida em inglês", links: { morning: "https://www.youtube.com/@DerekCallan", commute: "https://www.youtube.com/@RachelsEnglish" } },
+  { day: 26, week: 4, title: "Fechamento de reunião", morning: "TED Talk industrial/liderança: escolher um", commute: "Business English Pod: closing a meeting", night: "Fechar uma reunião imaginária em inglês", links: { morning: "https://www.ted.com/talks", commute: "https://www.youtube.com/@BusinessEnglishPod" } },
+  { day: 27, week: 4, title: "Simulado: Tell me about yourself", morning: "Simulado: responder em inglês sobre experiência em foundry", commute: "@_slayspeech + VOA", night: "🎙️ Gravar e ouvir a própria voz sem crítica", links: { morning: "https://www.ted.com/talks", commute: "https://www.youtube.com/@VOALearningEnglish" } },
+  { day: 28, week: 4, title: "Simulado: ARM Soluções", morning: "Simulado: apresentar resultados da ARM Soluções em inglês (3 min)", commute: "Qualquer canal", night: "Anotar o que ficou difícil e pesquisar", links: { morning: "https://www.youtube.com/@bbclearningenglish", commute: "https://www.youtube.com/@bbclearningenglish" } },
+  { day: 29, week: 4, title: "Simulado: Por que Foseco?", morning: "Simulado: 'Why do you want to be the GM at Foseco?' em inglês", commute: "BBC: last review", night: "Refinar a resposta e regravar", links: { morning: "https://www.youtube.com/@bbclearningenglish", commute: "https://www.youtube.com/@bbclearningenglish" } },
+  { day: 30, week: 4, title: "🏆 DIA FINAL — Apresentação Completa", morning: "Gravar apresentação completa de 5 min em inglês: experiência + visão para o cargo", commute: "Ouvir e avaliar", night: "🎙️ Enviar o áudio para o Claude analisar!", links: { morning: "https://www.youtube.com/@bbclearningenglish", commute: "https://www.youtube.com/@bbclearningenglish" } },
+];
+
+const RESOURCES = [
+  { icon: "🎙️", type: "Instagram", name: "_slayspeech", desc: "Listening sem legenda. Histórias reais em inglês natural.", tag: "english", url: "https://www.instagram.com/_slayspeech" },
+  { icon: "🇬🇧", type: "YouTube", name: "BBC Learning English", desc: "6 Minute English, pronúncia, vocabulary. O melhor canal gratuito.", tag: "english", url: "https://www.youtube.com/@bbclearningenglish" },
+  { icon: "💼", type: "YouTube", name: "Business English Pod", desc: "Reuniões, apresentações, negociações, conference calls.", tag: "business", url: "https://www.youtube.com/@BusinessEnglishPod" },
+  { icon: "🎤", type: "YouTube", name: "Derek Callan", desc: "Small talk, apresentações, como interromper educadamente.", tag: "business", url: "https://www.youtube.com/@DerekCallan" },
+  { icon: "🗣️", type: "YouTube", name: "Rachel's English", desc: "Pronúncia americana. Close-up dos movimentos da boca.", tag: "english", url: "https://www.youtube.com/@RachelsEnglish" },
+  { icon: "📺", type: "YouTube", name: "VOA Learning English", desc: "Notícias em inglês pausado e claro. Duplo benefício.", tag: "english", url: "https://www.youtube.com/@VOALearningEnglish" },
+  { icon: "⚙️", type: "YouTube", name: "The Efficient Engineer", desc: "Engenharia de materiais e metalurgia explicada em inglês.", tag: "tech", url: "https://www.youtube.com/@TheEfficientEngineer" },
+  { icon: "🏭", type: "YouTube", name: "U.S. Steel", desc: "Steel From Start to Finish. Processo siderúrgico real.", tag: "tech", url: "https://www.youtube.com/@USSteelCorp" },
+  { icon: "🔥", type: "Online Course", name: "MPI: Refractories", desc: "Curso em inglês sobre refratários em siderurgia. 3 módulos.", tag: "tech", url: "https://www.mpiuk.com/training-online-03-refractories-for-steelmaking-and-casting.htm" },
+  { icon: "🏗️", type: "Webinar", name: "AFS: Steel Metalcasting 101", desc: "American Foundry Society. Curso técnico completo em inglês.", tag: "tech", url: "https://www.afsinc.org/courses" },
+  { icon: "💡", type: "YouTube", name: "TED Talks", desc: "Temas de liderança, inovação e indústria. Inglês nativo real.", tag: "business", url: "https://www.ted.com/talks" },
+  { icon: "🎧", type: "YouTube", name: "High Level Listening", desc: "Business English C1/C2. Diálogos avançados e naturais.", tag: "english", url: "https://www.youtube.com/results?search_query=high+level+listening+business+english" },
+];
+
+const VOCAB = [
+  { en: "refractory", pt: "refratário", ex: "The refractory lining protects the furnace." },
+  { en: "ferroalloy", pt: "ferroliga", ex: "Ferrosilicon is a key ferroalloy in casting." },
+  { en: "foundry", pt: "fundição", ex: "The foundry produces cast iron components." },
+  { en: "ladle", pt: "panela de aço", ex: "The ladle transfers molten steel to the mold." },
+  { en: "tundish", pt: "distribuidor", ex: "The tundish feeds steel into continuous casting." },
+  { en: "slag", pt: "escória", ex: "Slag removal is critical for steel quality." },
+  { en: "molten metal", pt: "metal fundido", ex: "Molten metal is poured at 1600°C." },
+  { en: "casting", pt: "fundição/peça fundida", ex: "The casting process shapes the molten metal." },
+  { en: "alumina coating", pt: "revestimento de alumina", ex: "Alumina coating replaces zirconia-based products." },
+  { en: "silicon content", pt: "teor de silício", ex: "FeSi 85% has higher silicon content than 75%." },
+  { en: "steelmaking", pt: "siderurgia/fabricação de aço", ex: "EAF steelmaking uses scrap metal." },
+  { en: "throughput", pt: "volume de produção", ex: "The plant increased its throughput by 20%." },
+  { en: "yield strength", pt: "limite de escoamento", ex: "Higher yield strength improves component durability." },
+  { en: "inoculation", pt: "inoculação", ex: "Inoculation controls the microstructure of cast iron." },
+  { en: "nodularity", pt: "nodularidade", ex: "Nodularity affects ductile iron properties." },
+  { en: "EAF", pt: "Forno Elétrico a Arco", ex: "The EAF melts scrap steel efficiently." },
+  { en: "BOF", pt: "Convertedor a Oxigênio Básico", ex: "The BOF converts pig iron to steel." },
+  { en: "tap-to-tap time", pt: "tempo de corrida", ex: "Reducing tap-to-tap time increases productivity." },
+  { en: "skull", pt: "crosta solidificada", ex: "Skull buildup reduces ladle capacity." },
+  { en: "wear rate", pt: "taxa de desgaste", ex: "Lower wear rate extends refractory campaign life." },
+  { en: "campaign life", pt: "vida de campanha", ex: "Extending campaign life reduces costs." },
+  { en: "lining", pt: "revestimento", ex: "The furnace lining must withstand 1700°C." },
+  { en: "inoculant", pt: "inoculante", ex: "FeSi is used as an inoculant in iron casting." },
+  { en: "cupola furnace", pt: "cubilô", ex: "The cupola furnace melts pig iron continuously." },
+];
+
+const ACHIEVEMENTS = [
+  { icon: "🌅", name: "Primeiro Passo", desc: "Completar o Dia 1", condition: 1, earned: false },
+  { icon: "🔥", name: "Semana 1 Completa", desc: "Completar 7 dias seguidos", condition: 7, earned: false },
+  { icon: "💪", name: "Sem Desculpas", desc: "Completar 14 dias", condition: 14, earned: false },
+  { icon: "🏋️", name: "Maratona", desc: "Completar 21 dias", condition: 21, earned: false },
+  { icon: "🏆", name: "Imersão Total", desc: "Completar todos os 30 dias", condition: 30, earned: false },
+  { icon: "⚡", name: "Speed Learner", desc: "Acumular 1000 XP", condition: 0, type: "xp", earned: false },
+  { icon: "🎯", name: "Focado", desc: "5 dias seguidos sem pular", condition: 5, earned: false },
+  { icon: "🧠", name: "Técnico Bilíngue", desc: "Rever vocabulário técnico 3x", condition: 0, type: "vocab", earned: false },
+  { icon: "🎙️", name: "Gravador", desc: "Concluir o Dia 7 (1ª gravação)", condition: 7, earned: false },
+  { icon: "📚", name: "Estudioso", desc: "Acessar 5 recursos diferentes", condition: 0, type: "resource", earned: false },
+  { icon: "🌟", name: "GM Ready", desc: "Concluir o Dia 29 (simulado final)", condition: 29, earned: false },
+  { icon: "🦅", name: "Foseco Champion", desc: "Concluir o Dia 30", condition: 30, earned: false },
+];
+
+// ═══════════════════════════════════════════════════
+// ESTADO
+// ═══════════════════════════════════════════════════
+let state = {
+  completedDays: new Set(),
+  currentDay: 1,
+  xp: 0,
+  streak: 0,
+  lastCompleted: null,
+  vocabViews: 0,
+  resourceClicks: new Set(),
+  tasksDone: {},
+};
+
+function loadState() {
+  const saved = localStorage.getItem('englishPro_cleiton');
+  if (saved) {
+    const data = JSON.parse(saved);
+    state.completedDays = new Set(data.completedDays || []);
+    state.xp = data.xp || 0;
+    state.streak = data.streak || 0;
+    state.currentDay = data.currentDay || 1;
+    state.lastCompleted = data.lastCompleted;
+    state.vocabViews = data.vocabViews || 0;
+    state.resourceClicks = new Set(data.resourceClicks || []);
+    state.tasksDone = data.tasksDone || {};
+  }
+}
+
+function saveState() {
+  localStorage.setItem('englishPro_cleiton', JSON.stringify({
+    completedDays: [...state.completedDays],
+    xp: state.xp,
+    streak: state.streak,
+    currentDay: state.currentDay,
+    lastCompleted: state.lastCompleted,
+    vocabViews: state.vocabViews,
+    resourceClicks: [...state.resourceClicks],
+    tasksDone: state.tasksDone,
+  }));
+}
+
+// ═══════════════════════════════════════════════════
+// RENDER FUNCTIONS
+// ═══════════════════════════════════════════════════
+
+function renderStats() {
+  document.getElementById('stat-day').textContent = state.currentDay;
+  document.getElementById('stat-streak').textContent = state.streak;
+  document.getElementById('stat-done').textContent = state.completedDays.size;
+  document.getElementById('stat-xp').textContent = state.xp;
+  document.getElementById('xp-total').textContent = state.xp;
+  document.getElementById('streak-count').textContent = state.streak;
+
+  const pct = Math.round((state.completedDays.size / 30) * 100);
+  document.getElementById('progress-pct').textContent = pct + '%';
+  document.getElementById('main-progress').style.width = pct + '%';
+
+  const dayBadge = document.getElementById('day-badge');
+  if (dayBadge) dayBadge.textContent = 'D' + state.currentDay;
+}
+
+function renderWeeks() {
+  const container = document.getElementById('weeks-container');
+  const weekData = [
+    { num: 1, title: "Semana 1", sub: "Fundação — Ouvido calibrado", cls: "s1" },
+    { num: 2, title: "Semana 2", sub: "Imersão Técnica", cls: "s2" },
+    { num: 3, title: "Semana 3", sub: "Inglês Executivo", cls: "s3" },
+    { num: 4, title: "Semana 4", sub: "Simulação Real", cls: "s4" },
+  ];
+
+  container.innerHTML = weekData.map(w => {
+    const days = DAYS_DATA.filter(d => d.week === w.num);
+    const done = days.filter(d => state.completedDays.has(d.day)).length;
+
+    return `
+      <div class="week-card">
+        <div class="week-header">
+          <div class="week-num ${w.cls}">${w.num}</div>
+          <div class="week-info">
+            <div class="week-title">${w.title} — ${w.sub}</div>
+            <div class="week-sub">${done}/7 dias concluídos</div>
+          </div>
+          <div class="week-progress-mini">${done}/7</div>
+        </div>
+        <div class="week-days">
+          ${days.map(d => {
+            let cls = 'locked', label = d.day;
+            if (state.completedDays.has(d.day)) cls = 'done';
+            else if (d.day === state.currentDay) cls = 'today';
+            else if (d.day < state.currentDay) cls = '';
+            return `<div class="day-dot ${cls}" title="Dia ${d.day}: ${d.title}" onclick="openDay(${d.day})">${label}</div>`;
+          }).join('')}
+        </div>
+      </div>
+    `;
+  }).join('');
+}
+
+function renderAchievements(containerId, limit) {
+  const container = document.getElementById(containerId);
+  const list = limit ? ACHIEVEMENTS.slice(0, limit) : ACHIEVEMENTS;
+
+  container.innerHTML = list.map(a => {
+    const earned = checkAchievement(a);
+    return `
+      <div class="achievement ${earned ? 'earned' : ''}" title="${a.desc}">
+        <span class="ach-icon ${earned ? '' : 'ach-locked'}">${a.icon}</span>
+        <div class="ach-name">${a.name}</div>
+      </div>
+    `;
+  }).join('');
+}
+
+function checkAchievement(a) {
+  if (a.type === 'xp') return state.xp >= 1000;
+  if (a.type === 'vocab') return state.vocabViews >= 3;
+  if (a.type === 'resource') return state.resourceClicks.size >= 5;
+  return state.completedDays.has(a.condition) || state.completedDays.size >= a.condition;
+}
+
+function renderResources() {
+  const container = document.getElementById('resources-grid');
+  container.innerHTML = RESOURCES.map(r => `
+    <a class="resource-card" href="${r.url}" target="_blank" onclick="trackResource('${r.name}')">
+      <span class="resource-icon">${r.icon}</span>
+      <div class="resource-type">${r.type}</div>
+      <div class="resource-name">${r.name}</div>
+      <div class="resource-desc">${r.desc}</div>
+      <span class="resource-tag ${r.tag}">${r.tag === 'tech' ? '⚙️ Técnico' : r.tag === 'business' ? '💼 Business' : '🎙️ English'}</span>
+    </a>
+  `).join('');
+}
+
+function renderVocab() {
+  const container = document.getElementById('vocab-grid');
+  container.innerHTML = VOCAB.map(v => `
+    <div class="vocab-card">
+      <div class="vocab-en">${v.en}</div>
+      <div class="vocab-pt">${v.pt}</div>
+      <div class="vocab-ex">"${v.ex}"</div>
+    </div>
+  `).join('');
+  state.vocabViews++;
+  saveState();
+}
+
+function renderLesson(dayNum) {
+  const day = DAYS_DATA.find(d => d.day === dayNum);
+  if (!day) return;
+
+  const done = state.completedDays.has(dayNum);
+  const key = `day${dayNum}`;
+  const tasks = state.tasksDone[key] || {};
+
+  const container = document.getElementById('lesson-container');
+  container.innerHTML = `
+    <div class="today-lesson">
+      <div class="today-tag">📅 DIA ${day.day} — SEMANA ${day.week}</div>
+      <div class="today-title">${day.title}</div>
+      <div class="today-desc">Complete as 3 atividades do dia para ganhar XP e marcar como concluído.</div>
+
+      <div class="today-tasks">
+        <div class="task-item" onclick="toggleTask('${dayNum}', 'morning')">
+          <div class="task-check ${tasks.morning ? 'done' : ''}">${tasks.morning ? '✓' : ''}</div>
+          <div class="task-text">
+            <strong>☀️ Manhã (30 min)</strong>
+            <span>${day.morning}</span>
+          </div>
+          <a class="task-link" href="${day.links.morning}" target="_blank" onclick="event.stopPropagation()">Abrir →</a>
+        </div>
+
+        <div class="task-item" onclick="toggleTask('${dayNum}', 'commute')">
+          <div class="task-check ${tasks.commute ? 'done' : ''}">${tasks.commute ? '✓' : ''}</div>
+          <div class="task-text">
+            <strong>🚗 Deslocamento (15 min)</strong>
+            <span>${day.commute}</span>
+          </div>
+          <a class="task-link" href="${day.links.commute}" target="_blank" onclick="event.stopPropagation()">Abrir →</a>
+        </div>
+
+        <div class="task-item" onclick="toggleTask('${dayNum}', 'night')">
+          <div class="task-check ${tasks.night ? 'done' : ''}">${tasks.night ? '✓' : ''}</div>
+          <div class="task-text">
+            <strong>🌙 Noite (tarefa)</strong>
+            <span>${day.night}</span>
+          </div>
+        </div>
+      </div>
+
+      <button class="btn-complete ${done ? 'completed' : ''}" onclick="completeDay(${dayNum})">
+        ${done ? '✅ Dia Concluído! +100 XP ganhos' : '🎯 Marcar Dia como Concluído (+100 XP)'}
+      </button>
+    </div>
+
+    ${dayNum > 1 ? `
+    <div style="display:flex;gap:12px;margin-top:16px">
+      <button onclick="openDay(${dayNum-1})" style="flex:1;padding:12px;background:var(--bg3);border:1px solid var(--border);border-radius:10px;color:var(--text2);cursor:pointer;font-family:Sora,sans-serif;font-size:13px;">← Dia ${dayNum-1}</button>
+      ${dayNum < 30 ? `<button onclick="openDay(${dayNum+1})" style="flex:1;padding:12px;background:var(--bg3);border:1px solid var(--border);border-radius:10px;color:var(--text2);cursor:pointer;font-family:Sora,sans-serif;font-size:13px;">Dia ${dayNum+1} →</button>` : ''}
+    </div>` : ''}
+  `;
+}
+
+function renderFullSchedule() {
+  const container = document.getElementById('full-schedule');
+  const weeks = [1,2,3,4];
+
+  container.innerHTML = weeks.map(w => {
+    const days = DAYS_DATA.filter(d => d.week === w);
+    const wNames = ['Fundação', 'Imersão Técnica', 'Inglês Executivo', 'Simulação Real'];
+    return `
+      <div style="margin-bottom:24px">
+        <div class="section-header">
+          <div class="section-title">Semana ${w} — ${wNames[w-1]}</div>
+        </div>
+        ${days.map(d => {
+          const done = state.completedDays.has(d.day);
+          const isToday = d.day === state.currentDay;
+          return `
+            <div style="background:var(--card);border:1px solid ${isToday ? 'var(--accent)' : done ? 'var(--green)' : 'var(--border)'};border-radius:12px;padding:16px;margin-bottom:8px;display:flex;gap:16px;align-items:center;cursor:pointer;transition:all 0.2s" onclick="openDay(${d.day})">
+              <div style="width:40px;height:40px;border-radius:10px;background:${done ? 'rgba(16,185,129,0.2)' : isToday ? 'rgba(59,130,246,0.2)' : 'rgba(255,255,255,0.05)'};display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px;font-family:JetBrains Mono,monospace;color:${done ? 'var(--green)' : isToday ? 'var(--accent)' : 'var(--text3)'};flex-shrink:0">${done ? '✓' : d.day}</div>
+              <div style="flex:1">
+                <div style="font-size:14px;font-weight:600;margin-bottom:3px">${d.title}</div>
+                <div style="font-size:12px;color:var(--text2)">${d.morning}</div>
+              </div>
+              <div style="font-size:12px;color:${done ? 'var(--green)' : isToday ? 'var(--accent)' : 'var(--text3)'};font-weight:600">${done ? '+100 XP ✓' : isToday ? 'HOJE →' : 'Ver →'}</div>
+            </div>
+          `;
+        }).join('')}
+      </div>
+    `;
+  }).join('');
+}
+
+function renderWeekProgress() {
+  const container = document.getElementById('week-progress-detail');
+  const weeks = [1,2,3,4];
+  const colors = ['var(--accent)', 'var(--gold)', 'var(--red)', 'var(--green)'];
+  const names = ['Fundação', 'Imersão Técnica', 'Inglês Executivo', 'Simulação Real'];
+
+  container.innerHTML = weeks.map((w, i) => {
+    const days = DAYS_DATA.filter(d => d.week === w);
+    const done = days.filter(d => state.completedDays.has(d.day)).length;
+    const pct = Math.round((done / 7) * 100);
+    return `
+      <div style="margin-bottom:16px">
+        <div style="display:flex;justify-content:space-between;margin-bottom:6px;font-size:13px">
+          <span style="font-weight:600">Semana ${w} — ${names[i]}</span>
+          <span style="color:var(--text2);font-family:JetBrains Mono,monospace">${done}/7 dias (${pct}%)</span>
+        </div>
+        <div class="progress-bar" style="height:10px">
+          <div class="progress-fill" style="width:${pct}%;background:${colors[i]}"></div>
+        </div>
+      </div>
+    `;
+  }).join('') + `
+    <div style="margin-top:24px;padding:16px;background:rgba(59,130,246,0.08);border:1px solid rgba(59,130,246,0.2);border-radius:12px">
+      <div style="font-size:13px;font-weight:600;margin-bottom:8px">📊 Estatísticas Totais</div>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px">
+        <div><div style="font-size:22px;font-weight:800;color:var(--accent);font-family:JetBrains Mono,monospace">${state.completedDays.size}</div><div style="font-size:11px;color:var(--text2)">Dias concluídos</div></div>
+        <div><div style="font-size:22px;font-weight:800;color:var(--gold);font-family:JetBrains Mono,monospace">${state.streak}</div><div style="font-size:11px;color:var(--text2)">Dias seguidos</div></div>
+        <div><div style="font-size:22px;font-weight:800;color:var(--purple);font-family:JetBrains Mono,monospace">${state.xp}</div><div style="font-size:11px;color:var(--text2)">XP Total</div></div>
+      </div>
+    </div>
+  `;
+}
+
+// ═══════════════════════════════════════════════════
+// ACTIONS
+// ═══════════════════════════════════════════════════
+
+function openDay(dayNum) {
+  state.currentDay = dayNum;
+  saveState();
+  showSection('aula');
+  renderLesson(dayNum);
+}
+
+function toggleTask(dayNum, taskName) {
+  const key = `day${dayNum}`;
+  if (!state.tasksDone[key]) state.tasksDone[key] = {};
+  state.tasksDone[key][taskName] = !state.tasksDone[key][taskName];
+  saveState();
+  renderLesson(dayNum);
+  showToast(state.tasksDone[key][taskName] ? '✅ Tarefa marcada!' : '↩️ Tarefa desmarcada');
+}
+
+function completeDay(dayNum) {
+  if (state.completedDays.has(dayNum)) {
+    showToast('✅ Dia já foi concluído!');
+    return;
+  }
+
+  state.completedDays.add(dayNum);
+  state.xp += 100;
+
+  // Calcular streak
+  if (dayNum === state.currentDay || dayNum === state.currentDay - 1) {
+    state.streak++;
+  }
+
+  state.lastCompleted = dayNum;
+  if (dayNum < 30) state.currentDay = dayNum + 1;
+
+  saveState();
+  renderStats();
+  renderWeeks();
+  renderLesson(dayNum);
+
+  // Modal de conclusão
+  const day = DAYS_DATA.find(d => d.day === dayNum);
+  let emoji = '🎉';
+  if (dayNum === 7 || dayNum === 14 || dayNum === 21) emoji = '🏆';
+  if (dayNum === 30) emoji = '🦅';
+
+  document.getElementById('modal-emoji').textContent = emoji;
+  document.getElementById('modal-title').textContent = dayNum === 30 ? 'IMERSÃO COMPLETA! 🦅' : `Dia ${dayNum} Concluído!`;
+  document.getElementById('modal-desc').textContent = dayNum === 30
+    ? 'Parabéns! Você completou os 30 dias de imersão em inglês. Você está pronto para a Foseco!'
+    : `"${day?.title}" — mais um dia de inglês investido no seu futuro como GM da América Latina!`;
+  document.getElementById('modal-xp').textContent = '+100 XP';
+  document.getElementById('modal').classList.add('show');
+}
+
+function closeModal() {
+  document.getElementById('modal').classList.remove('show');
+  renderAchievements('achievements-mini', 6);
+  renderAchievements('achievements-full', null);
+}
+
+function showToast(msg) {
+  const toast = document.getElementById('toast');
+  document.getElementById('toast-msg').textContent = msg;
+  toast.classList.add('show');
+  setTimeout(() => toast.classList.remove('show'), 2500);
+}
+
+function trackResource(name) {
+  state.resourceClicks.add(name);
+  saveState();
+}
+
+function showSection(name) {
+  const sections = ['dashboard', 'aula', 'cronograma', 'recursos', 'vocabulario', 'ranking', 'conquistas'];
+  sections.forEach(s => {
+    const el = document.getElementById(`section-${s}`);
+    if (el) el.style.display = s === name ? 'block' : 'none';
+  });
+
+  const titles = {
+    dashboard: '🏠 Dashboard',
+    aula: `📖 Dia ${state.currentDay} — ${DAYS_DATA[state.currentDay-1]?.title || ''}`,
+    cronograma: '📅 Cronograma Completo',
+    recursos: '🔗 Recursos de Estudo',
+    vocabulario: '📚 Vocabulário Técnico',
+    ranking: '🏆 Meu Progresso',
+    conquistas: '🎖️ Conquistas'
+  };
+
+  document.getElementById('page-title').textContent = titles[name] || name;
+
+  // Atualizar nav ativo
+  document.querySelectorAll('.nav-item').forEach(el => el.classList.remove('active'));
+
+  if (name === 'cronograma') renderFullSchedule();
+  if (name === 'recursos') renderResources();
+  if (name === 'vocabulario') renderVocab();
+  if (name === 'ranking') renderWeekProgress();
+  if (name === 'conquistas') renderAchievements('achievements-full', null);
+}
+
+// ═══════════════════════════════════════════════════
+// INIT
+// ═══════════════════════════════════════════════════
+loadState();
+renderStats();
+renderWeeks();
+renderAchievements('achievements-mini', 6);
+
+// Abrir aula do dia automaticamente no primeiro acesso
+document.querySelectorAll('.nav-item').forEach((el, i) => {
+  el.addEventListener('click', function() {
+    document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+    this.classList.add('active');
+  });
+});
+</script>
+</body>
+</html>
